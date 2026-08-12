@@ -1,0 +1,27 @@
+# Secrets — never ship the real .env or captured sessions
+.env
+data/
+*.db
+
+# VCS / tooling
+.git
+.gitignore
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Node — rebuilt inside the image; never COPY host node_modules
+web/node_modules/
+web/dist/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+
+# Misc
+.DS_Store

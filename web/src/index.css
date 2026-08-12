@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   HACKATHON CALENDAR — DUAL-THEME DESIGN SYSTEM
+   ----------------------------------------------------------------------------
+   Dark  → Linear   : #0b0b10 canvas, one lavender #5e6ad2 accent, 4-step
+                      surface ladder carried by hairlines, no drop shadows.
+   Light → Cal.com  : #ffffff canvas, near-black #111 ink, black primary CTA,
+                      soft gray hairline cards.
+
+   Shared: type scale (Inter, tight display tracking), 6/8/12/16px radius
+   ladder, 4px spacing base, and a motion-token scale (fast→xslow).
+   The whole system flips with one `.dark` class on <html>.
+   ========================================================================== */
+
+:root {
+  /* — shared motion tokens (150 / 300 / 500 / 800 ms) — */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 500ms;
+  --dur-xslow: 800ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --radius: 8px;
+
+  /* ============================================================
+     LIGHT — Cal.com
+     White canvas, #111 ink, black CTA, hairline #e5e7eb.
+     ============================================================ */
+  --background: 0 0% 100%;
+  --foreground: 0 0% 7%; /* #111 */
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 11%;
+
+  --primary: 0 0% 7%;              /* near-black primary CTA */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;           /* #f5f5f5 soft card */
+  --secondary-foreground: 0 0% 11%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 45%;    /* #6b7280 */
+  --accent: 0 0% 95%;
+  --accent-foreground: 0 0% 9%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 91%;           /* #e5e7eb hairline */
+  --input: 220 13% 85%;
+  --ring: 0 0% 7%;
+
+  /* brand accent (shared lavender — full-bleed on dark, scarse on light) */
+  --brand: 235 55% 60%;            /* #5e6ad2 */
+  --brand-foreground: 0 0% 100%;
+  --brand-hover: 236 65% 70%;      /* #828fff */
+  --brand-soft: 236 60% 94%;
+
+  /* deadline semantics */
+  --reg: 0 84% 56%;
+  --reg-soft: 0 90% 93%;
+  --sub: 217 91% 52%;
+  --sub-soft: 217 91% 93%;
+  --start: 160 84% 35%;
+  --start-soft: 158 58% 92%;
+
+  /* surface ladder (dark-agnostic) */
+  --surface: 0 0% 97%;
+  --surface-1: 0 0% 98%;
+  --surface-2: 0 0% 96%;
+  --surface-3: 0 0% 93%;
+
+  /* ink ladder */
+  --ink: 0 0% 11%;
+  --ink-1: 0 0% 40%;
+  --ink-2: 0 0% 55%;
+  --ink-3: 0 0% 67%;
+}
+
+.dark {
+  /* ============================================================
+     DARK — Linear
+     #0b0b10 canvas, #f7f8f8 ink, lavender accent #5e6ad2,
+     charcoal surfaces (0f1011 / 141516 / 18191a), hairline #23252a.
+     ============================================================ */
+  --background: 240 9% 4%;         /* ~ #0b0b10 */
+  --foreground: 216 6% 97%;        /* #f7f8f8 (--) */
+  --card: 240 4% 6%;
+  --card-foreground: 216 6% 97%;
+  --popover: 240 8% 5%;
+  --popover-foreground: 216 6% 97%;
+
+  --primary: 236 60% 60%;          /* lavender #5e6ad2 = the one accent */
+  --primary-foreground: 220 20% 100%;
+  --secondary: 240 4% 9%;          /* surface-2 */
+  --secondary-foreground: 216 6% 97%;
+  --muted: 240 4% 9%;
+  --muted-foreground: 231 6% 58%;  /* #8a8f98 */
+  --accent: 240 4% 10%;
+  --accent-foreground: 216 6% 90%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 5% 15%;            /* #23252a hairline */
+  --input: 240 5% 18%;
+  --ring: 236 60% 60%;
+
+  --brand: 236 60% 60%;            /* #5e6ad2 — the single chromatic accent */
+  --brand-foreground: 0 0% 100%;
+  --brand-hover: 236 65% 70%;      /* #828fff */
+  --brand-soft: 233 40% 16%;
+
+  --reg: 0 84% 66%;
+  --reg-soft: 0 50% 14%;
+  --sub: 217 91% 70%;
+  --sub-soft: 217 55% 14%;
+  --start: 160 84% 60%;
+  --start-soft: 158 60% 12%;
+
+  --surface: 240 4% 15%;
+  --surface-1: 240 4% 8%;
+  --surface-2: 240 4% 10%;
+  --surface-3: 240 4% 13%;
+
+  --ink: 216 6% 97%;
+  --ink-1: 220 5% 72%;
+  --ink-2: 220 5% 55%;
+  --ink-3: 220 5% 40%;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: hsl(var(--background));
+  color: hsl(var(--ink));
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+/* Hide scrollbars on iOS bottom sheets while keeping scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Focus ring (WCAG: 2px ring at usable contrast) */
+:focus-visible {
+  outline: 2px solid hsl(var(--brand));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: hsl(var(--brand) / 0.25);
+  color: hsl(var(--ink));
+}
+
+/* ============================================================
+   Theme-safe surface + ink utilities (design tokens in CSS vars)
+   ============================================================ */
+.bg-canvas { background: hsl(var(--background)); }
+.bg-surface-1 { background: hsl(var(--surface-1)); }
+.bg-surface-2 { background: hsl(var(--surface-2)); }
+.bg-surface-3 { background: hsl(var(--surface-3)); }
+.text-ink-1 { color: hsl(var(--ink-1)); }
+.text-ink-2 { color: hsl(var(--ink-2)); }
+.text-ink-3 { color: hsl(var(--ink-3)); }
+
+/* Scratch titanium top-border sheen (Linear's subtle pixel edge) */
+.sheen {
+  position: relative;
+}
+.sheen::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: 0; left: 8px; right: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--brand) / 0.22) 50%, transparent);
+  border-radius: 9999px;
+}
+
+/* Deadline chip: colored dot in both themes */
+.chip-dot {
+  width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0;
+}
+.chip-dot--reg { background: hsl(var(--reg)); }
+.chip-dot--sub { background: hsl(var(--sub)); }
+.chip-dot--start { background: hsl(var(--start)); }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg,
+    hsl(var(--surface-2)) 25%,
+    hsl(var(--surface-3)) 50%,
+    hsl(var(--surface-2)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* Safe area for notched phones (PWA full-screen) */
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Motion reduction — the animation system stands down at the system level */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

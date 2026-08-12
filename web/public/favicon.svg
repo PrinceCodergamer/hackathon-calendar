@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6b76e0"/>
+      <stop offset="1" stop-color="#4f57c6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#g)"/>
+  <!-- calendar sheet -->
+  <rect x="14" y="18" width="36" height="30" rx="5" fill="#ffffff"/>
+  <path d="M14 23h36v7H14z" fill="#e9e7ff"/>
+  <!-- binding rings -->
+  <rect x="20" y="15" width="4" height="6" rx="2" fill="#ffffff"/>
+  <rect x="40" y="15" width="4" height="6" rx="2" fill="#ffffff"/>
+  <!-- deadline pips -->
+  <circle cx="21" cy="32" r="2.6" fill="#ff5d5d"/>
+  <circle cx="33" cy="32" r="2.6" fill="#3b82f6"/>
+  <circle cx="45" cy="32" r="2.6" fill="#22c55e"/>
+  <circle cx="27" cy="43" r="2.6" fill="#c7c9d4"/>
+  <circle cx="39" cy="43" r="2.6" fill="#c7c9d4"/>
+</svg>

@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Config & secrets — the Telegram bot token, chat id, Clerk keys and the
+# SQLite DB live ONLY here and are NEVER committed.
+.env
+!.env.example
+web/.env
+
+# Runtime data (DB + captured platform sessions) — sensitive
+data/
+*.db
+
+# Node / frontend build
+node_modules/
+web/node_modules/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local tooling
+.claude/
+
+# Scratch / debug captures (adapter development artifacts)
+ck.txt
+*.raw.html
+*_raw.html
+*_rendered.html
+*_detail.md
+*_jina.md
+*_md.txt
+*_main.js
+*_api.json
+*_full.json
+*_api_capture.json
+*_hack.json
+*_hh.html
+p1.json
+p2.json
+repo.json
+reach_readme.md
+sitemap_*.xml
+
+# Misc
+.DS_Store
+.idea/
+.vscode/

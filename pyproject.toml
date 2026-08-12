@@ -1,0 +1,32 @@
+[project]
+name = "hackathon-calendar"
+version = "0.1.0"
+description = "Aggregate hackathons from Unstop, Commudle, Devfolio, Devpost and get Telegram reminders."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-telegram-bot>=21.0",
+    "sqlalchemy>=2.0",
+    "pydantic-settings>=2.0",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "python-dateutil>=2.9",
+    "apscheduler>=3.10",
+    "playwright>=1.44",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "python-jose>=3.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hackathon_calendar"]
